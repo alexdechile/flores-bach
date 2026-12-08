@@ -1,6 +1,15 @@
 # Bitácora del Proyecto — Flores de Bach
 
 ## Último Realizado
+- **Rediseño editorial "Santuario Wabi-Sabi" con acuarelas botánicas (08/12/2026):**
+  - Se reemplazó el diseño de tarjetas genéricas y modales popup por una estética de revista botánica en papel washi (`#F6F2EA`), portada asimétrica a sangre, láminas numeradas (`01`–`38`), **pliego editorial lateral (drawer)** y scrollbars sutiles adaptados a los 3 temas (*Washi*, *Noche Sumi*, *Alto Contraste AAA*).
+  - Nombres en español como título principal en toda la app y catálogo ordenado alfabéticamente en español.
+  - Se generaron y optimizaron a WebP (`assets/flowers/*.webp`, 412 KB en total) **13 acuarelas botánicas Wabi-Sabi** (`hero` + 12 flores cubriendo los 7 grupos emocionales), con asignación automática por grupo para las 27 láminas individuales restantes mientras se libera la cuota del generador de imágenes.
+  - Se añadió una **carta editorial de bienvenida** en primera visita (y botón "¿Cómo usar este espacio?" en portada) explicando con lenguaje cálido el objetivo y uso del herbario, la guía emocional y el panel de confort.
+  - Desplegado en Cloudflare Pages: **`https://flores-bach-44f.pages.dev`**.
+- **Despliegue inicial en Cloudflare Pages y repositorio GitHub (08/12/2026):**
+  - Repositorio público creado y sincronizado en `https://github.com/alexdechile/flores-bach`.
+  - Proyecto creado y desplegado en Cloudflare Pages: **`https://flores-bach-44f.pages.dev`** (verificados HTTP 200 en HTML, JSON, CSS, módulos JS y fuentes `.woff2`).
 - **Rediseño integral "Jardín de Calma" e inclusividad activa (Fase 1, 2 y 3 completadas):**
   - Se reconstruyó la app en **Vanilla JS modular (ES Modules)** sin dependencias de CDN ni build step, resolviendo todos los bugs bloqueantes de la versión anterior (mezcla rota con Vue CDN, desajuste de IDs, motor de recomendación sin renderizado).
   - Se corrigió y completó [flores.json](file:///home/alexdechile/proyectos/flores-bach/flores.json) con las **38 esencias oficiales del Dr. Bach** (se añadieron *Wild Oat* y *Wild Rose*, se corrigieron *Hornbeam*, *Agrimonia*, *Escleranto*, *Larch* y su clasificación en los **7 grupos oficiales**) + **Rescue Remedy** como fórmula de emergencia diferenciada.

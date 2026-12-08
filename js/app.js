@@ -1,5 +1,5 @@
 /**
- * Orquestador principal — Flores de Bach (Espacio de Calma)
+ * Orquestador principal — Flores de Bach (Santuario Wabi-Sabi)
  */
 
 import { loadCatalog, getGroupSymbol } from './data.js';
@@ -37,14 +37,48 @@ const state = {
 
 let modalFlorCtrl = null;
 let modalConfirmCtrl = null;
+let modalWelcomeCtrl = null;
 let confirmCallback = null;
 let speech = null;
+
+const WELCOME_SEEN_KEY = 'flores_bach_welcome_seen_v1';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined && text !== null) node.textContent = String(text);
   return node;
+}
+
+const AVAILABLE_PLATES = new Set([
+  'agr', 'chi', 'elm', 'hon', 'hor', 'imp', 'pin', 'red', 'vin', 'wal', 'wat', 'whi'
+]);
+
+const GROUP_FALLBACK_PLATES = {
+  temor: ['red', 'imp'],
+  incertidumbre: ['hor', 'agr'],
+  desinteres: ['hon', 'whi'],
+  soledad: ['wat', 'imp'],
+  hipersensibilidad: ['agr', 'wal'],
+  desaliento: ['elm', 'pin'],
+  preocupacion: ['chi', 'vin'],
+  emergencia: ['hero']
+};
+
+function getFlowerImageUrl(esencia) {
+  const id = typeof esencia === 'string' ? esencia : esencia.id;
+  if (AVAILABLE_PLATES.has(id)) {
+    return `./assets/flowers/${id}.webp`;
+  }
+  const obj = typeof esencia === 'string' ? state.catalog?.esenciaById.get(id) : esencia;
+  const pool = GROUP_FALLBACK_PLATES[obj?.grupo_id] || ['hero'];
+  const idx = (obj?.numero || 0) % pool.length;
+  return `./assets/flowers/${pool[idx]}.webp`;
+}
+
+function formatPlateNumber(es) {
+  if (es.es_combinada) return '✦ Rescate';
+  return String(es.numero).padStart(2, '0');
 }
 
 function showToast(message) {
@@ -91,8 +125,8 @@ function toggleEssenceInFormula(esenciaId) {
   if (esenciaId === 'rescue') {
     state.includeRescue = !state.includeRescue;
     showToast(state.includeRescue
-      ? 'Rescue Remedy incluido en tu hoja de acompañamiento.'
-      : 'Rescue Remedy quitado de la hoja.');
+      ? 'Remedio de Rescate incluido en tu hoja de acompañamiento.'
+      : 'Remedio de Rescate quitado de la hoja.');
     renderAllFormulaViews();
     return;
   }
@@ -105,7 +139,7 @@ function toggleEssenceInFormula(esenciaId) {
   if (exists) {
     state.manualAdded.delete(esenciaId);
     state.manualRemoved.add(esenciaId);
-    showToast(`${esencia.nombre} quitada de tu fórmula.`);
+    showToast(`${esencia.nombre_es} quitada de tu fórmula.`);
   } else {
     if (formula.items.length >= MAX_FORMULA) {
       showToast(`Tu fórmula ya tiene ${MAX_FORMULA} esencias (máximo recomendado por Bach). Quita una para agregar otra.`);
@@ -113,7 +147,7 @@ function toggleEssenceInFormula(esenciaId) {
     }
     state.manualRemoved.delete(esenciaId);
     state.manualAdded.add(esenciaId);
-    showToast(`${esencia.nombre} agregada a tu fórmula.`);
+    showToast(`${esencia.nombre_es} agregada a tu fórmula.`);
   }
 
   renderAllFormulaViews();
@@ -158,25 +192,26 @@ function switchSection(section) {
     }
   });
 
-  // Cerrar menú móvil si estaba abierto
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileBtn = document.getElementById('mobile-menu-btn');
   mobileMenu.classList.add('hidden');
   mobileBtn.setAttribute('aria-expanded', 'false');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 
   if (section === 'historial') renderHistorial();
   if (section === 'respaldo') renderBackupSummary();
 }
 
 /* ==========================================================================
-   Sección 1: Catálogo
+   Sección 1: Herbario (Galería Editorial de Láminas)
    ========================================================================== */
 function renderGroupChips() {
   const container = document.getElementById('grupo-chips');
   container.textContent = '';
 
   const options = [
-    { id: 'todos', nombre: 'Todas (39)', symbol: '✿' },
+    { id: 'todos', nombre: 'Todas', symbol: '✿' },
     ...state.catalog.grupos.map(g => ({
       id: g.id,
       nombre: g.nombre,
@@ -206,26 +241,33 @@ function renderCatalogo() {
   grid.textContent = '';
 
   const q = state.catalogoQuery.trim().toLowerCase();
-  const filtered = state.catalog.esencias.filter(es => {
-    if (state.catalogoGrupo !== 'todos' && es.grupo_id !== state.catalogoGrupo) {
-      return false;
-    }
-    if (!q) return true;
-    const haystack = [
-      es.nombre,
-      es.nombre_es,
-      es.nombre_latin,
-      es.grupo,
-      es.emocion,
-      es.potencial_positivo,
-      es.indicacion
-    ].join(' ').toLowerCase();
-    return haystack.includes(q);
-  });
+  const filtered = state.catalog.esencias
+    .filter(es => {
+      if (state.catalogoGrupo !== 'todos' && es.grupo_id !== state.catalogoGrupo) {
+        return false;
+      }
+      if (!q) return true;
+      const haystack = [
+        es.nombre_es,
+        es.nombre,
+        es.nombre_latin,
+        es.grupo,
+        es.emocion,
+        es.potencial_positivo,
+        es.indicacion
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    })
+    .sort((a, b) => {
+      if (Boolean(a.es_combinada) !== Boolean(b.es_combinada)) {
+        return a.es_combinada ? 1 : -1;
+      }
+      return a.nombre_es.localeCompare(b.nombre_es, 'es');
+    });
 
   countEl.textContent = filtered.length === 1
-    ? 'Mostrando 1 esencia'
-    : `Mostrando ${filtered.length} de ${state.catalog.esencias.length} esencias`;
+    ? '1 lámina botánica'
+    : `${filtered.length} de ${state.catalog.esencias.length} láminas botánicas`;
 
   if (filtered.length === 0) {
     grid.appendChild(el('p', 'formula-empty', 'No encontramos esencias con esa búsqueda. Prueba con otra palabra o cambia el filtro de grupo.'));
@@ -234,46 +276,62 @@ function renderCatalogo() {
 
   for (const es of filtered) {
     const inFormula = isInCurrentFormula(es.id);
-    const card = el('article', `essence-card${inFormula ? ' in-formula' : ''}`);
+    const plate = el('article', `flower-plate${inFormula ? ' in-formula' : ''}`);
 
-    const top = el('div', 'essence-top');
-    const badge = el('span', `group-badge group-${es.grupo_id}`, `${getGroupSymbol(es.grupo_id)} ${es.grupo}`);
-    top.appendChild(badge);
-    card.appendChild(top);
+    // Lámina en acuarela clickeable para abrir el pliego editorial
+    const artBtn = el('button', 'plate-art-btn');
+    artBtn.type = 'button';
+    artBtn.setAttribute('aria-label', `Abrir lámina de ${es.nombre_es}`);
+    artBtn.addEventListener('click', () => openEssenceModal(es.id));
 
-    const titles = el('div');
-    titles.appendChild(el('h2', 'essence-name', es.nombre));
-    titles.appendChild(el('p', 'essence-es', `${es.nombre_es} · ${es.nombre_latin}`));
-    card.appendChild(titles);
+    const img = document.createElement('img');
+    img.className = 'plate-img';
+    img.src = getFlowerImageUrl(es.id);
+    img.alt = `Acuarela botánica de ${es.nombre_es} (${es.nombre_latin})`;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    artBtn.appendChild(img);
 
-    card.appendChild(el('p', 'essence-positive', `Cultiva: ${es.potencial_positivo}`));
-    card.appendChild(el('p', 'essence-desc', es.emocion));
+    artBtn.appendChild(el('span', 'plate-num', formatPlateNumber(es)));
+    if (inFormula) {
+      artBtn.appendChild(el('span', 'plate-formula-mark', 'En fórmula'));
+    }
+    plate.appendChild(artBtn);
 
-    const actions = el('div', 'essence-actions');
-    const btnDetail = el('button', 'btn btn-secondary', 'Ver ficha');
-    btnDetail.type = 'button';
-    btnDetail.addEventListener('click', () => openEssenceModal(es.id));
+    plate.appendChild(el('span', `group-tag group-${es.grupo_id}`, `${getGroupSymbol(es.grupo_id)} ${es.grupo}`));
+    plate.appendChild(el('h3', 'plate-title', es.nombre_es));
+    plate.appendChild(el('p', 'plate-latin', `${es.nombre} · ${es.nombre_latin}`));
+    plate.appendChild(el('p', 'plate-positive', es.potencial_positivo));
 
-    const btnAdd = el('button', inFormula ? 'btn btn-soft' : 'btn btn-primary', inFormula ? 'En tu fórmula ✓' : 'Agregar');
+    const actions = el('div', 'plate-actions');
+    const btnOpen = el('button', 'text-action', 'Leer lámina →');
+    btnOpen.type = 'button';
+    btnOpen.addEventListener('click', () => openEssenceModal(es.id));
+
+    const btnAdd = el(
+      'button',
+      `text-action${inFormula ? ' text-action-accent' : ''}`,
+      inFormula ? 'Quitar ✓' : '+ Fórmula'
+    );
     btnAdd.type = 'button';
     btnAdd.addEventListener('click', () => toggleEssenceInFormula(es.id));
 
-    actions.appendChild(btnDetail);
+    actions.appendChild(btnOpen);
     actions.appendChild(btnAdd);
-    card.appendChild(actions);
+    plate.appendChild(actions);
 
-    grid.appendChild(card);
+    grid.appendChild(plate);
   }
 }
 
 /* ==========================================================================
-   Modal de detalle de esencia
+   Pliego Editorial Lateral (Drawer)
    ========================================================================== */
 function updateModalFormulaButton(esenciaId) {
   const btn = document.getElementById('btn-modal-formula');
   const inFormula = isInCurrentFormula(esenciaId);
   btn.textContent = inFormula ? 'Quitar de mi fórmula' : 'Agregar a mi fórmula';
-  btn.className = inFormula ? 'btn btn-secondary' : 'btn btn-primary';
+  btn.className = inFormula ? 'btn btn-line' : 'btn btn-primary';
 }
 
 function openEssenceModal(esenciaId) {
@@ -281,12 +339,19 @@ function openEssenceModal(esenciaId) {
   if (!es) return;
   state.modalEssenceId = esenciaId;
 
+  const img = document.getElementById('modal-imagen');
+  img.src = getFlowerImageUrl(es.id);
+  img.alt = `Acuarela botánica de ${es.nombre_es}`;
+  document.getElementById('modal-numero').textContent = es.es_combinada
+    ? 'FÓRMULA DE EMERGENCIA'
+    : `LÁMINA ${String(es.numero).padStart(2, '0')} / 38`;
+
   const badge = document.getElementById('modal-grupo-badge');
-  badge.className = `group-badge group-${es.grupo_id}`;
+  badge.className = `group-tag group-${es.grupo_id}`;
   badge.textContent = `${getGroupSymbol(es.grupo_id)} ${es.grupo}`;
 
-  document.getElementById('modal-nombre').textContent = es.nombre;
-  document.getElementById('modal-subtitulo').textContent = `${es.nombre_es} (${es.nombre_latin})`;
+  document.getElementById('modal-nombre').textContent = es.nombre_es;
+  document.getElementById('modal-subtitulo').textContent = `${es.nombre} · ${es.nombre_latin}`;
   document.getElementById('modal-afirmacion').textContent = `“${es.afirmacion}”`;
   document.getElementById('modal-potencial').textContent = es.potencial_positivo;
   document.getElementById('modal-emocion').textContent = es.emocion;
@@ -297,7 +362,10 @@ function openEssenceModal(esenciaId) {
   const compEl = document.getElementById('modal-componentes');
   if (es.es_combinada && Array.isArray(es.componentes)) {
     const names = es.componentes
-      .map(id => state.catalog.esenciaById.get(id)?.nombre)
+      .map(id => {
+        const comp = state.catalog.esenciaById.get(id);
+        return comp ? `${comp.nombre_es} (${comp.nombre})` : null;
+      })
       .filter(Boolean)
       .join(', ');
     compEl.textContent = names;
@@ -341,9 +409,7 @@ function renderEmocionesAcordeon() {
     }
 
     const summary = el('summary', 'grupo-summary');
-    const left = el('span', 'grupo-summary-left');
-    left.appendChild(el('span', `group-badge group-${grupo.id}`, `${getGroupSymbol(grupo.id)} ${grupo.nombre}`));
-    summary.appendChild(left);
+    summary.appendChild(el('span', `group-tag group-${grupo.id}`, `${getGroupSymbol(grupo.id)} ${grupo.nombre}`));
     summary.appendChild(el('span', 'grupo-summary-meta', selectedInGroup > 0 ? `${selectedInGroup} marcadas` : `${sintomasGrupo.length} opciones`));
     details.appendChild(summary);
 
@@ -356,7 +422,6 @@ function renderEmocionesAcordeon() {
       cb.addEventListener('change', () => {
         if (cb.checked) {
           state.selectedSintomas.add(sintoma.id);
-          // Si el usuario vuelve a marcar un síntoma de una flor que quitó antes, permitir re-sugerirla
           sintoma.esencias.forEach(esId => state.manualRemoved.delete(esId));
         } else {
           state.selectedSintomas.delete(sintoma.id);
@@ -382,8 +447,9 @@ function populateManualSelect() {
   const select = document.getElementById('select-flor-manual');
   select.textContent = '';
   select.appendChild(el('option', '', 'Elegir de las 38 esencias...'));
-  for (const es of state.catalog.esencias38) {
-    const opt = el('option', '', `${es.nombre} (${es.nombre_es})`);
+  const sorted = [...state.catalog.esencias38].sort((a, b) => a.nombre_es.localeCompare(b.nombre_es, 'es'));
+  for (const es of sorted) {
+    const opt = el('option', '', `${es.nombre_es} (${es.nombre})`);
     opt.value = es.id;
     select.appendChild(opt);
   }
@@ -412,19 +478,29 @@ function renderFormula() {
     const box = el('div', 'formula-item');
 
     const top = el('div', 'formula-item-top');
-    const titleWrap = el('div');
-    titleWrap.appendChild(el('span', 'formula-item-name', `${item.esencia.nombre} `));
-    titleWrap.appendChild(el('span', 'essence-es', `(${item.esencia.nombre_es})`));
+    const titleWrap = el('div', 'formula-item-title-wrap');
+
+    const thumb = document.createElement('img');
+    thumb.className = 'formula-thumb';
+    thumb.src = getFlowerImageUrl(item.id);
+    thumb.alt = '';
+    thumb.loading = 'lazy';
+    titleWrap.appendChild(thumb);
+
+    const namesBox = el('div');
+    namesBox.appendChild(el('div', 'formula-item-name', item.esencia.nombre_es));
+    namesBox.appendChild(el('div', 'formula-item-latin', item.esencia.nombre));
+    titleWrap.appendChild(namesBox);
     top.appendChild(titleWrap);
 
     const btns = el('div', 'formula-item-btns');
-    const btnVer = el('button', 'btn btn-ghost btn-sm', 'Ficha');
+    const btnVer = el('button', 'btn btn-ghost btn-sm', 'Lámina');
     btnVer.type = 'button';
     btnVer.addEventListener('click', () => openEssenceModal(item.id));
 
     const btnQuitar = el('button', 'btn btn-ghost btn-sm', 'Quitar');
     btnQuitar.type = 'button';
-    btnQuitar.setAttribute('aria-label', `Quitar ${item.esencia.nombre} de la fórmula`);
+    btnQuitar.setAttribute('aria-label', `Quitar ${item.esencia.nombre_es} de la fórmula`);
     btnQuitar.addEventListener('click', () => toggleEssenceInFormula(item.id));
 
     btns.appendChild(btnVer);
@@ -465,7 +541,7 @@ function limpiarGuia() {
 }
 
 /* ==========================================================================
-   Impresión / PDF (Hoja de acompañamiento floral)
+   Impresión / PDF
    ========================================================================== */
 function printFormulaSheet({ titulo, fecha, floresIds, incluyeRescue, notas }) {
   const sheet = document.getElementById('print-sheet');
@@ -487,7 +563,7 @@ function printFormulaSheet({ titulo, fecha, floresIds, incluyeRescue, notas }) {
     const es = state.catalog.esenciaById.get(id);
     if (!es) continue;
     const li = el('li', 'print-item');
-    li.appendChild(el('strong', '', `${es.nombre} (${es.nombre_es}) — ${es.grupo}`));
+    li.appendChild(el('strong', '', `${es.nombre_es} (${es.nombre}) — ${es.grupo}`));
     li.appendChild(el('p', '', `Cualidad a cultivar: ${es.potencial_positivo}`));
     li.appendChild(el('p', 'print-affirm', `Afirmación: “${es.afirmacion}”`));
     list.appendChild(li);
@@ -524,7 +600,10 @@ function renderHistorial() {
   const filtered = sorted.filter(c => {
     if (!q) return true;
     const floresNombres = c.flores_ids
-      .map(id => state.catalog.esenciaById.get(id)?.nombre || '')
+      .map(id => {
+        const es = state.catalog.esenciaById.get(id);
+        return es ? `${es.nombre_es} ${es.nombre}` : '';
+      })
       .join(' ');
     const hay = `${c.nombre} ${c.notas} ${floresNombres} ${c.emociones_texto.join(' ')}`.toLowerCase();
     return hay.includes(q);
@@ -552,10 +631,10 @@ function renderHistorial() {
     const pills = el('div', 'caso-flores');
     for (const id of caso.flores_ids) {
       const es = state.catalog.esenciaById.get(id);
-      if (es) pills.appendChild(el('span', 'flor-pill', es.nombre));
+      if (es) pills.appendChild(el('span', 'flor-pill', es.nombre_es));
     }
     if (caso.incluye_rescue) {
-      pills.appendChild(el('span', 'flor-pill', 'Rescue Remedy'));
+      pills.appendChild(el('span', 'flor-pill', 'Remedio de Rescate'));
     }
     card.appendChild(pills);
 
@@ -565,7 +644,7 @@ function renderHistorial() {
 
     const actions = el('div', 'caso-actions');
 
-    const btnPrint = el('button', 'btn btn-secondary btn-sm', 'Imprimir / PDF');
+    const btnPrint = el('button', 'btn btn-line btn-sm', 'Imprimir / PDF');
     btnPrint.type = 'button';
     btnPrint.addEventListener('click', () => {
       printFormulaSheet({
@@ -577,7 +656,7 @@ function renderHistorial() {
       });
     });
 
-    const btnReuse = el('button', 'btn btn-soft btn-sm', 'Cargar como nueva sesión');
+    const btnReuse = el('button', 'btn btn-primary btn-sm', 'Cargar como nueva sesión');
     btnReuse.type = 'button';
     btnReuse.addEventListener('click', () => {
       state.selectedSintomas = new Set(caso.sintomas_ids || []);
@@ -620,7 +699,7 @@ function renderHistorial() {
 }
 
 /* ==========================================================================
-   Sección 4: Respaldo y Confirmación Accesible
+   Sección 4: Respaldo y Confirmación
    ========================================================================== */
 function renderBackupSummary() {
   const elSummary = document.getElementById('backup-summary');
@@ -646,10 +725,8 @@ async function init() {
   initConfortPanel();
   initBreathingPause();
 
-  // Fecha de hoy por defecto
   document.getElementById('fecha-sesion').value = todayIso();
 
-  // Modales accesibles
   modalFlorCtrl = createModalController(document.getElementById('modal-flor'), () => {
     speech?.stop();
     state.modalEssenceId = null;
@@ -657,8 +734,18 @@ async function init() {
   modalConfirmCtrl = createModalController(document.getElementById('modal-confirm'), () => {
     confirmCallback = null;
   });
+  modalWelcomeCtrl = createModalController(document.getElementById('modal-bienvenida'), () => {
+    try { window.localStorage.setItem(WELCOME_SEEN_KEY, '1'); } catch {}
+  });
 
   document.getElementById('modal-close').addEventListener('click', () => modalFlorCtrl.close());
+  document.getElementById('btn-welcome-close').addEventListener('click', () => modalWelcomeCtrl.close());
+  document.getElementById('btn-welcome-start').addEventListener('click', () => modalWelcomeCtrl.close());
+  document.getElementById('btn-welcome-guia').addEventListener('click', () => {
+    modalWelcomeCtrl.close();
+    switchSection('guia');
+  });
+  document.getElementById('btn-abrir-bienvenida').addEventListener('click', () => modalWelcomeCtrl.open());
   document.getElementById('btn-confirm-cancel').addEventListener('click', () => modalConfirmCtrl.close());
   document.getElementById('btn-confirm-ok').addEventListener('click', () => {
     const fn = confirmCallback;
@@ -666,7 +753,6 @@ async function init() {
     if (typeof fn === 'function') fn();
   });
 
-  // Web Speech API (se muestra solo si el navegador tiene voz en español)
   speech = createSpeechController((available) => {
     document.getElementById('btn-hablar-formula').classList.toggle('hidden', !available);
     document.getElementById('btn-modal-hablar').classList.toggle('hidden', !available);
@@ -675,17 +761,18 @@ async function init() {
   document.getElementById('btn-modal-hablar').addEventListener('click', () => {
     const es = state.catalog?.esenciaById.get(state.modalEssenceId);
     if (!es) return;
-    speech.speak(`${es.nombre}, ${es.nombre_es}. Grupo: ${es.grupo}. Cualidad que cultiva: ${es.potencial_positivo}. Estado emocional: ${es.emocion}. Afirmación: ${es.afirmacion}`);
+    speech.speak(`${es.nombre_es}. Grupo: ${es.grupo}. Cualidad que cultiva: ${es.potencial_positivo}. Estado emocional: ${es.emocion}. Afirmación: ${es.afirmacion}`);
   });
 
   document.getElementById('btn-modal-formula').addEventListener('click', () => {
     if (state.modalEssenceId) toggleEssenceInFormula(state.modalEssenceId);
   });
 
-  // Navegación escritorio y móvil
   document.querySelectorAll('[data-section]').forEach(btn => {
     btn.addEventListener('click', () => switchSection(btn.dataset.section));
   });
+
+  document.getElementById('btn-hero-guia').addEventListener('click', () => switchSection('guia'));
 
   document.getElementById('brand-home').addEventListener('click', (e) => {
     e.preventDefault();
@@ -699,7 +786,6 @@ async function init() {
     mobileBtn.setAttribute('aria-expanded', String(!isHidden));
   });
 
-  // Búsquedas
   document.getElementById('search-catalogo').addEventListener('input', (e) => {
     state.catalogoQuery = e.target.value;
     renderCatalogo();
@@ -715,7 +801,6 @@ async function init() {
     renderHistorial();
   });
 
-  // Acciones de fórmula
   document.getElementById('btn-toggle-rescue').addEventListener('click', () => {
     toggleEssenceInFormula('rescue');
   });
@@ -733,9 +818,9 @@ async function init() {
       showToast('Aún no hay esencias en tu fórmula para leer.');
       return;
     }
-    const partes = formula.items.map(i => `${i.esencia.nombre}: ${i.esencia.afirmacion}`);
+    const partes = formula.items.map(i => `${i.esencia.nombre_es}: ${i.esencia.afirmacion}`);
     if (state.includeRescue) {
-      partes.push('Y apoyo de emergencia: Rescue Remedy.');
+      partes.push('Y apoyo de emergencia: Remedio de Rescate.');
     }
     speech.speak(`Tu fórmula floral incluye: ${partes.join('. ')}`);
   });
@@ -760,7 +845,6 @@ async function init() {
     showToast('Guía y fórmula limpiadas.');
   });
 
-  // Guardar sesión clínica / seguimiento
   document.getElementById('caso-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const formula = getCurrentFormula();
@@ -797,7 +881,7 @@ async function init() {
     state.casos.push(nuevoCaso);
     const saved = saveCasos(state.casos);
     if (!saved) {
-      showToast('No se pudo guardar en este navegador (verifica que no esté en modo privado sin almacenamiento).');
+      showToast('No se pudo guardar en este navegador.');
       return;
     }
 
@@ -806,7 +890,6 @@ async function init() {
     showToast(`Sesión de ${nombre} guardada en este dispositivo.`);
   });
 
-  // Respaldo: exportar / importar con vista previa / borrar
   document.getElementById('btn-exportar').addEventListener('click', () => {
     if (state.casos.length === 0) {
       showToast('No hay sesiones guardadas para exportar.');
@@ -897,7 +980,6 @@ async function init() {
     );
   });
 
-  // Cargar catálogo y datos locales
   try {
     state.catalog = await loadCatalog();
     state.casos = loadCasos(state.catalog);
@@ -911,12 +993,18 @@ async function init() {
   } catch (err) {
     console.error(err);
     const grid = document.getElementById('catalogo-grid');
-    grid.appendChild(el('p', 'formula-empty', 'No se pudo cargar el catálogo de esencias. Si abriste este archivo directamente desde el disco (file://), ábrelo mediante un servidor local o desde tu sitio publicado.'));
+    grid.appendChild(el('p', 'formula-empty', 'No se pudo cargar el catálogo de esencias.'));
   }
 
-  // Registrar Service Worker para uso offline (rutas relativas)
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // Mostrar carta de bienvenida solo en la primera visita
+  let welcomeSeen = false;
+  try { welcomeSeen = window.localStorage.getItem(WELCOME_SEEN_KEY) === '1'; } catch {}
+  if (!welcomeSeen) {
+    modalWelcomeCtrl.open();
   }
 }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flores-bach-v1';
+const CACHE_NAME = 'flores-bach-v6';
 
 const ASSETS = [
   './',
@@ -11,6 +11,7 @@ const ASSETS = [
   './js/recommender.js',
   './js/storage.js',
   './js/accessibility.js',
+  './assets/flowers/hero.webp',
   './assets/fonts/lora-latin-400.woff2',
   './assets/fonts/lora-latin-600.woff2',
   './assets/fonts/lora-latin-400-italic.woff2',
