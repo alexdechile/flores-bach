@@ -1,0 +1,11 @@
+{
+  "name": "Flores de Bach — Espacio de Calma",
+  "short_name": "Flores de Bach",
+  "description": "Herramienta inclusiva y privada de acompañamiento emocional y práctica clínica con las 38 Flores de Bach.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#2E5E4E",
+  "lang": "es"
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="calido" data-font-scale="100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Herramienta inclusiva y privada de acompañamiento emocional y práctica clínica con las 38 Flores de Bach.">
+  <meta name="theme-color" content="#2E5E4E">
+  <title>Flores de Bach — Espacio de Calma y Acompañamiento</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#catalogo" class="brand" id="brand-home" aria-label="Flores de Bach, ir al inicio">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5" opacity="0.25"/>
+          <path d="M18 7C14.5 11.5 14.5 16.5 18 20C21.5 16.5 21.5 11.5 18 7Z" fill="currentColor" opacity="0.85"/>
+          <path d="M9 17.5C13 15.5 16.5 17 18 20C14.5 21.5 11 21 9 17.5Z" fill="currentColor" opacity="0.6"/>
+          <path d="M27 17.5C23 15.5 19.5 17 18 20C21.5 21.5 25 21 27 17.5Z" fill="currentColor" opacity="0.6"/>
+          <path d="M18 20V29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Flores de Bach</span>
+          <span class="brand-subtitle">Espacio de calma floral</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-btn" data-section="catalogo" aria-current="page">Catálogo</button>
+        <button type="button" class="nav-btn" data-section="guia">
+          Guía y Fórmula
+          <span id="nav-formula-badge" class="nav-badge hidden" aria-label="esencias en la fórmula">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-section="historial">Historial</button>
+        <button type="button" class="nav-btn" data-section="respaldo">Respaldo</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="confort-wrapper">
+          <button
+            type="button"
+            id="btn-confort"
+            class="icon-btn"
+            aria-expanded="false"
+            aria-controls="confort-popover"
+            aria-label="Abrir opciones de confort visual y accesibilidad"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="btn-label">Confort</span>
+          </button>
+
+          <!-- Panel de Confort Sensorial -->
+          <div id="confort-popover" class="confort-popover hidden" role="region" aria-label="Panel de confort sensorial">
+            <div class="confort-header">
+              <h2 class="confort-title">Confort sensorial</h2>
+              <button type="button" id="btn-confort-close" class="close-btn" aria-label="Cerrar panel de confort">&times;</button>
+            </div>
+
+            <div class="confort-group">
+              <span class="confort-label" id="label-tema">Tema visual</span>
+              <div class="segmented-control" role="radiogroup" aria-labelledby="label-tema">
+                <button type="button" class="seg-btn" role="radio" data-theme-opt="calido" aria-checked="true">Cálido</button>
+                <button type="button" class="seg-btn" role="radio" data-theme-opt="noche" aria-checked="false">Noche</button>
+                <button type="button" class="seg-btn" role="radio" data-theme-opt="contraste" aria-checked="false">Contraste</button>
+              </div>
+            </div>
+
+            <div class="confort-group">
+              <span class="confort-label" id="label-tamano">Tamaño de texto</span>
+              <div class="segmented-control" role="radiogroup" aria-labelledby="label-tamano">
+                <button type="button" class="seg-btn" role="radio" data-scale-opt="100" aria-checked="true">Normal</button>
+                <button type="button" class="seg-btn" role="radio" data-scale-opt="115" aria-checked="false">Grande</button>
+                <button type="button" class="seg-btn" role="radio" data-scale-opt="130" aria-checked="false">Muy grande</button>
+              </div>
+            </div>
+
+            <div class="confort-group confort-toggles">
+              <label class="toggle-row" for="opt-lectura-facil">
+                <span>
+                  <strong>Lectura fácil</strong>
+                  <small>Más espacio entre letras y líneas</small>
+                </span>
+                <input type="checkbox" id="opt-lectura-facil" class="toggle-input">
+              </label>
+
+              <label class="toggle-row" for="opt-reducir-movimiento">
+                <span>
+                  <strong>Reducir movimiento</strong>
+                  <small>Desactiva animaciones y transiciones</small>
+                </span>
+                <input type="checkbox" id="opt-reducir-movimiento" class="toggle-input">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn mobile-only"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <nav id="mobile-menu" class="mobile-menu hidden" aria-label="Navegación móvil">
+      <button type="button" class="nav-btn-mobile" data-section="catalogo" aria-current="page">Catálogo de esencias</button>
+      <button type="button" class="nav-btn-mobile" data-section="guia">
+        Guía emocional y fórmula
+        <span id="nav-formula-badge-m" class="nav-badge hidden">0</span>
+      </button>
+      <button type="button" class="nav-btn-mobile" data-section="historial">Historial de sesiones</button>
+      <button type="button" class="nav-btn-mobile" data-section="respaldo">Respaldo y privacidad</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+
+    <!-- SECCIÓN 1: CATÁLOGO DE ESENCIAS -->
+    <section id="section-catalogo" class="app-section" aria-labelledby="heading-catalogo">
+      <div class="section-hero">
+        <div>
+          <h1 id="heading-catalogo" class="section-title">Las 38 Flores de Bach</h1>
+          <p class="section-lead">Explora cada esencia con calma, conoce la cualidad que cultiva y agrégala a tu fórmula cuando resuene contigo.</p>
+        </div>
+        <div class="search-box">
+          <label for="search-catalogo" class="sr-only">Buscar esencia por nombre, emoción o cualidad</label>
+          <input
+            type="search"
+            id="search-catalogo"
+            class="field-input search-input"
+            placeholder="Buscar flor, emoción o cualidad..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <!-- Filtros por los 7 grupos oficiales + Emergencia -->
+      <div class="filter-bar" role="region" aria-label="Filtrar por grupo emocional">
+        <div id="grupo-chips" class="chip-list"></div>
+      </div>
+
+      <p id="catalogo-count" class="results-meta" aria-live="polite"></p>
+      <div id="catalogo-grid" class="essences-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 2: GUÍA EMOCIONAL Y FÓRMULA -->
+    <section id="section-guia" class="app-section hidden" aria-labelledby="heading-guia">
+      <div class="section-hero">
+        <div>
+          <h1 id="heading-guia" class="section-title">Guía emocional y fórmula</h1>
+          <p class="section-lead">Tómate un momento para observar cómo te sientes hoy. Selecciona lo que resuene contigo y arma una fórmula de hasta 7 esencias.</p>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-respiracion"
+          class="btn btn-soft"
+          aria-expanded="false"
+          aria-controls="panel-respiracion"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v4l2.5 2.5" stroke-linecap="round"/>
+          </svg>
+          Tomar una pausa
+        </button>
+      </div>
+
+      <!-- Pausa de respiración guiada (opcional y desplegable) -->
+      <div id="panel-respiracion" class="breathing-card hidden" role="region" aria-label="Pausa de respiración guiada">
+        <div class="breathing-visual" aria-hidden="true">
+          <div id="breathing-circle" class="breathing-circle"></div>
+        </div>
+        <div class="breathing-info">
+          <h2 class="breathing-title">Respiración serena (4 – 4 – 6)</h2>
+          <p id="breathing-cue" class="breathing-cue" aria-live="polite">Pulsa iniciar cuando quieras hacer tres respiraciones pausadas.</p>
+          <div class="breathing-actions">
+            <button type="button" id="btn-breathing-start" class="btn btn-primary">Iniciar pausa</button>
+            <button type="button" id="btn-breathing-close" class="btn btn-ghost">Cerrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="guia-layout">
+        <!-- Columna izquierda: selector de emociones por los 7 grupos -->
+        <div class="guia-emociones">
+          <div class="card card-flat">
+            <div class="card-header-row">
+              <h2 class="card-heading">1. ¿Qué emociones están presentes?</h2>
+              <span id="emociones-counter" class="pill-counter" aria-live="polite">0 seleccionadas</span>
+            </div>
+
+            <div class="search-inline">
+              <label for="search-emociones" class="sr-only">Filtrar emociones</label>
+              <input
+                type="search"
+                id="search-emociones"
+                class="field-input"
+                placeholder="Filtrar sentimientos (ej. insomnio, culpa, cambio, calma)..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div id="emociones-acordeon" class="emociones-acordeon"></div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: fórmula sugerida + ajustes + ficha clínica opcional -->
+        <aside class="guia-formula" aria-label="Fórmula floral actual">
+          <div class="card formula-card">
+            <div class="card-header-row">
+              <h2 class="card-heading">2. Fórmula sugerida</h2>
+              <span id="formula-counter" class="pill-counter pill-accent" aria-live="polite">0 / 7 esencias</span>
+            </div>
+
+            <!-- Banner diferenciado para Rescue Remedy -->
+            <div id="rescue-banner" class="rescue-banner hidden" role="status">
+              <div class="rescue-banner-body">
+                <strong>Apoyo de emergencia sugerido: Rescue Remedy</strong>
+                <p>Marcaste una situación de crisis o impacto agudo. Rescue Remedy puede tomarse aparte como sostén inmediato.</p>
+              </div>
+              <button type="button" id="btn-toggle-rescue" class="btn btn-soft btn-sm">Incluir en hoja</button>
+            </div>
+
+            <div id="formula-lista" class="formula-lista" aria-live="polite"></div>
+
+            <!-- Agregar esencia manualmente -->
+            <div class="manual-add">
+              <label for="select-flor-manual" class="field-label">Agregar una esencia manualmente</label>
+              <div class="manual-add-row">
+                <select id="select-flor-manual" class="field-input">
+                  <option value="">Elegir de las 38 esencias...</option>
+                </select>
+                <button type="button" id="btn-agregar-manual" class="btn btn-secondary">Agregar</button>
+              </div>
+            </div>
+
+            <!-- Acciones directas (sin obligar a llenar ficha clínica) -->
+            <div class="formula-actions">
+              <button type="button" id="btn-hablar-formula" class="btn btn-soft hidden">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                  <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" stroke-linecap="round"/>
+                </svg>
+                Escuchar fórmula
+              </button>
+              <button type="button" id="btn-imprimir-formula" class="btn btn-secondary">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                Imprimir / PDF
+              </button>
+              <button type="button" id="btn-limpiar-guia" class="btn btn-ghost">Limpiar</button>
+            </div>
+
+            <!-- Revelación progresiva: ficha clínica / guardar sesión -->
+            <details id="ficha-clinica-details" class="clinical-details">
+              <summary class="clinical-summary">
+                <span>Guardar en historial (ficha clínica o seguimiento personal)</span>
+              </summary>
+
+              <form id="caso-form" class="clinical-form" novalidate>
+                <div class="field-group">
+                  <label for="cliente-nombre" class="field-label">Nombre o alias del consultante</label>
+                  <input type="text" id="cliente-nombre" class="field-input" placeholder="Ej. Mi seguimiento, o iniciales del consultante" required>
+                </div>
+
+                <div class="field-group">
+                  <label for="fecha-sesion" class="field-label">Fecha de sesión</label>
+                  <input type="date" id="fecha-sesion" class="field-input" required>
+                </div>
+
+                <div class="field-group">
+                  <label for="notas-terapeuta" class="field-label">Notas, intención o posología (opcional)</label>
+                  <textarea id="notas-terapeuta" class="field-input field-textarea" rows="3" placeholder="Ej. 4 gotas, 4 veces al día. Revisar evolución en 3 semanas."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Guardar sesión en este dispositivo</button>
+              </form>
+            </details>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: HISTORIAL DE SESIONES -->
+    <section id="section-historial" class="app-section hidden" aria-labelledby="heading-historial">
+      <div class="section-hero">
+        <div>
+          <h1 id="heading-historial" class="section-title">Historial de sesiones</h1>
+          <p class="section-lead">Tus registros se guardan únicamente en este navegador. Puedes revisar, imprimir o reutilizar cualquier fórmula.</p>
+        </div>
+        <div class="search-box">
+          <label for="search-historial" class="sr-only">Buscar en el historial</label>
+          <input
+            type="search"
+            id="search-historial"
+            class="field-input search-input"
+            placeholder="Buscar por nombre, flor o nota..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div id="historial-lista" class="historial-lista"></div>
+    </section>
+
+    <!-- SECCIÓN 4: RESPALDO Y PRIVACIDAD -->
+    <section id="section-respaldo" class="app-section hidden" aria-labelledby="heading-respaldo">
+      <div class="section-hero">
+        <div>
+          <h1 id="heading-respaldo" class="section-title">Respaldo y privacidad</h1>
+          <p class="section-lead">Esta aplicación funciona 100% en tu dispositivo: no envía datos a servidores externos ni usa rastreadores.</p>
+        </div>
+      </div>
+
+      <div class="backup-grid">
+        <article class="card">
+          <h2 class="card-heading">Exportar respaldo</h2>
+          <p class="card-text">Descarga un archivo JSON con todas tus sesiones guardadas para conservar una copia segura o trasladarla a otro dispositivo.</p>
+          <p id="backup-summary" class="backup-meta"></p>
+          <button type="button" id="btn-exportar" class="btn btn-primary">Exportar historial a JSON</button>
+        </article>
+
+        <article class="card">
+          <h2 class="card-heading">Importar respaldo</h2>
+          <p class="card-text">Selecciona un archivo JSON exportado previamente. Podrás elegir si combinarlo con tus registros actuales o reemplazarlos.</p>
+          <input type="file" id="import-file" accept=".json,application/json" class="sr-only">
+          <button type="button" id="btn-importar" class="btn btn-secondary">Elegir archivo JSON</button>
+
+          <div id="import-preview" class="import-preview hidden" role="region" aria-live="polite">
+            <p id="import-preview-text"></p>
+            <div class="import-preview-actions">
+              <button type="button" id="btn-import-merge" class="btn btn-primary btn-sm">Combinar sin duplicar</button>
+              <button type="button" id="btn-import-replace" class="btn btn-secondary btn-sm">Reemplazar todo</button>
+              <button type="button" id="btn-import-cancel" class="btn btn-ghost btn-sm">Cancelar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-subtle">
+          <h2 class="card-heading">Privacidad local</h2>
+          <p class="card-text">Si compartes este equipo y deseas limpiar tus registros de sesiones, puedes borrar el historial almacenado en este navegador.</p>
+          <button type="button" id="btn-borrar-todo" class="btn btn-danger-outline">Borrar historial local</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página con encuadre ético -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="ethical-note">
+        <strong>Acompañamiento complementario:</strong> Las Flores de Bach son un sistema de bienestar emocional y no reemplazan el diagnóstico ni el tratamiento médico o psicológico profesional.
+      </p>
+      <p class="footer-meta">Privacidad 100% local · Funciona sin conexión</p>
+    </div>
+  </footer>
+
+  <!-- Modal accesible: Detalle de esencia -->
+  <div id="modal-flor" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nombre">
+    <div class="modal-card" role="document">
+      <div class="modal-header">
+        <div>
+          <span id="modal-grupo-badge" class="group-badge"></span>
+          <h2 id="modal-nombre" class="modal-title"></h2>
+          <p id="modal-subtitulo" class="modal-subtitle"></p>
+        </div>
+        <button type="button" id="modal-close" class="close-btn" aria-label="Cerrar ficha">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <blockquote id="modal-afirmacion" class="affirmation-box"></blockquote>
+
+        <dl class="detail-list">
+          <div class="detail-item">
+            <dt>Cualidad que cultiva</dt>
+            <dd id="modal-potencial"></dd>
+          </div>
+          <div class="detail-item">
+            <dt>Estado emocional</dt>
+            <dd id="modal-emocion"></dd>
+          </div>
+          <div class="detail-item">
+            <dt>Cuándo considerarla</dt>
+            <dd id="modal-indicacion"></dd>
+          </div>
+          <div class="detail-item">
+            <dt>Pregunta para reflexionar</dt>
+            <dd id="modal-pregunta"></dd>
+          </div>
+          <div id="modal-componentes-wrap" class="detail-item hidden">
+            <dt>Esencias que la componen</dt>
+            <dd id="modal-componentes"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-modal-hablar" class="btn btn-soft hidden">Escuchar ficha</button>
+        <button type="button" id="btn-modal-formula" class="btn btn-primary">Agregar a mi fórmula</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal accesible: Confirmación (reemplaza confirm() nativo) -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <div class="modal-card modal-card-sm" role="document">
+      <h2 id="confirm-title" class="modal-title">Confirmar acción</h2>
+      <p id="confirm-desc" class="card-text"></p>
+      <div class="modal-footer">
+        <button type="button" id="btn-confirm-cancel" class="btn btn-ghost">Cancelar</button>
+        <button type="button" id="btn-confirm-ok" class="btn btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hoja imprimible / PDF (visible solo en @media print) -->
+  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
+
+  <!-- Notificaciones suaves accesibles -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
