@@ -1,6 +1,9 @@
 # Bitácora del Proyecto — Flores de Bach
 
 ## Último Realizado
+- **Lote matutino de acuarelas botánicas Wabi-Sabi (09/12/2026):**
+  - Se generaron y optimizaron a WebP 13 nuevas láminas individuales (`che`, `hea`, `hol`, `lar`, `mim`, `mus`, `oak`, `olv`, `row`, `swe`, `ver`, `wil`, `wio`), alcanzando **38 de 39 láminas individuales** (+ portada `hero.webp`).
+  - Solo resta 1 lámina (`scl` — Escleranto), programada automáticamente para ~11:16 AM.
 - **Lote nocturno 1 de acuarelas botánicas Wabi-Sabi (09/12/2026):**
   - Se generaron y optimizaron a WebP 13 nuevas láminas individuales (`asp`, `bee`, `cen`, `cer`, `chb`, `cle`, `cra`, `gen`, `gor`, `rescue`, `roc`, `sta`, `wir`), alcanzando **25 de las 39 láminas individuales** (+ portada `hero.webp`).
   - Quedan 14 láminas pendientes (`che`, `hea`, `hol`, `lar`, `mim`, `mus`, `oak`, `olv`, `row`, `scl`, `swe`, `ver`, `wio`, `wil`), programadas para la siguiente ventana de cuota (~06:16 AM).

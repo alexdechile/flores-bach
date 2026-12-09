@@ -51,9 +51,10 @@ function el(tag, className, text) {
 }
 
 const AVAILABLE_PLATES = new Set([
-  'agr', 'asp', 'bee', 'cen', 'cer', 'chb', 'chi', 'cle', 'cra', 'elm',
-  'gen', 'gor', 'hon', 'hor', 'imp', 'pin', 'red', 'rescue', 'roc', 'sta',
-  'vin', 'wal', 'wat', 'whi', 'wir'
+  'agr', 'asp', 'bee', 'cen', 'cer', 'chb', 'che', 'chi', 'cle', 'cra',
+  'elm', 'gen', 'gor', 'hea', 'hol', 'hon', 'hor', 'imp', 'lar', 'mim',
+  'mus', 'oak', 'olv', 'pin', 'red', 'rescue', 'roc', 'row', 'sta', 'swe',
+  'ver', 'vin', 'wal', 'wat', 'whi', 'wil', 'wio', 'wir'
 ]);
 
 const GROUP_FALLBACK_PLATES = {
