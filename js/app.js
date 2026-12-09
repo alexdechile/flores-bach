@@ -76,6 +76,25 @@ function getFlowerImageUrl(esencia) {
   return `./assets/flowers/${pool[idx]}.webp`;
 }
 
+const EMERGENCY_NEURO = {
+  neurociencia: 'Ante un impacto agudo o sobresalto, el sistema nervioso entra en máxima alerta; el contacto físico firme y la exhalación más larga que la inhalación frenan la respuesta de pánico.',
+  practica_titulo: 'Anclaje inmediato 4–6 (60 s)',
+  practica_pasos: 'Apoya ambas palmas firmemente sobre tus muslos o una mesa, mira un objeto estable frente a ti, inhala en 4 tiempos y exhala suave en 6 tiempos.'
+};
+
+function getNeuroInfo(grupoId) {
+  const grupo = state.catalog?.grupoById.get(grupoId);
+  if (grupo && grupo.neurociencia) return grupo;
+  return EMERGENCY_NEURO;
+}
+
+function getFlowerOfTheDayId() {
+  const list = state.catalog?.esencias38 || [];
+  if (list.length === 0) return null;
+  const now = new Date();
+  const daySeed = now.getFullYear() * 1000 + (now.getMonth() + 1) * 40 + now.getDate();
+  return list[daySeed % list.length].id;
+}
 function formatPlateNumber(es) {
   if (es.es_combinada) return '✦ Rescate';
   return String(es.numero).padStart(2, '0');
@@ -374,6 +393,11 @@ function openEssenceModal(esenciaId) {
     compWrap.classList.add('hidden');
   }
 
+  const neuro = getNeuroInfo(es.grupo_id);
+  document.getElementById('modal-neurociencia').textContent = neuro.neurociencia;
+  document.getElementById('modal-practica-titulo').textContent = neuro.practica_titulo;
+  document.getElementById('modal-practica-pasos').textContent = neuro.practica_pasos;
+
   updateModalFormulaButton(esenciaId);
   modalFlorCtrl.open();
 }
@@ -414,6 +438,12 @@ function renderEmocionesAcordeon() {
     details.appendChild(summary);
 
     const list = el('div', 'grupo-sintomas');
+    if (grupo.neurociencia) {
+      const neuroNote = el('div', 'grupo-neuro-note');
+      neuroNote.appendChild(el('strong', '', `${grupo.practica_titulo}: `));
+      neuroNote.appendChild(document.createTextNode(grupo.practica_pasos));
+      list.appendChild(neuroNote);
+    }
     for (const sintoma of sintomasGrupo) {
       const label = el('label', 'sintoma-option');
       const cb = document.createElement('input');
@@ -533,6 +563,7 @@ function limpiarGuia() {
   state.includeRescue = false;
   state.emocionesQuery = '';
   document.getElementById('search-emociones').value = '';
+  document.getElementById('intencion-hoy').value = '';
   document.getElementById('cliente-nombre').value = '';
   document.getElementById('fecha-sesion').value = todayIso();
   document.getElementById('notas-terapeuta').value = '';
@@ -543,7 +574,7 @@ function limpiarGuia() {
 /* ==========================================================================
    Impresión / PDF
    ========================================================================== */
-function printFormulaSheet({ titulo, fecha, floresIds, incluyeRescue, notas }) {
+function printFormulaSheet({ titulo, fecha, floresIds, incluyeRescue, intencion, notas }) {
   const sheet = document.getElementById('print-sheet');
   sheet.textContent = '';
 
@@ -554,6 +585,10 @@ function printFormulaSheet({ titulo, fecha, floresIds, incluyeRescue, notas }) {
   if (fecha) metaParts.push(`Fecha: ${formatDate(fecha)}`);
   header.appendChild(el('p', 'print-meta', metaParts.join('  ·  ') || `Fecha: ${formatDate(todayIso())}`));
   sheet.appendChild(header);
+
+  if (intencion) {
+    sheet.appendChild(el('p', 'print-intention', `Intención para estos días: “${intencion}”`));
+  }
 
   const list = el('ul', 'print-list');
   const ids = [...floresIds];
@@ -638,6 +673,9 @@ function renderHistorial() {
     }
     card.appendChild(pills);
 
+    if (caso.intencion) {
+      card.appendChild(el('p', 'formula-item-affirm', `Intención: “${caso.intencion}”`));
+    }
     if (caso.notas) {
       card.appendChild(el('p', 'caso-notes', caso.notas));
     }
@@ -652,6 +690,7 @@ function renderHistorial() {
         fecha: caso.fecha,
         floresIds: caso.flores_ids,
         incluyeRescue: caso.incluye_rescue,
+        intencion: caso.intencion,
         notas: caso.notas
       });
     });
@@ -663,6 +702,7 @@ function renderHistorial() {
       state.manualAdded = new Set(caso.flores_ids || []);
       state.manualRemoved = new Set();
       state.includeRescue = Boolean(caso.incluye_rescue);
+      document.getElementById('intencion-hoy').value = caso.intencion || '';
       document.getElementById('cliente-nombre').value = caso.nombre;
       document.getElementById('fecha-sesion').value = todayIso();
       document.getElementById('notas-terapeuta').value = caso.notas || '';
@@ -774,6 +814,13 @@ async function init() {
 
   document.getElementById('btn-hero-guia').addEventListener('click', () => switchSection('guia'));
 
+  document.getElementById('btn-flor-del-dia').addEventListener('click', () => {
+    const id = getFlowerOfTheDayId();
+    if (!id) return;
+    openEssenceModal(id);
+    showToast('Lámina sugerida para tu pausa de contemplación hoy.');
+  });
+
   document.getElementById('brand-home').addEventListener('click', (e) => {
     e.preventDefault();
     switchSection('catalogo');
@@ -836,6 +883,7 @@ async function init() {
       fecha: document.getElementById('fecha-sesion').value || todayIso(),
       floresIds: formula.items.map(i => i.id),
       incluyeRescue: state.includeRescue,
+      intencion: document.getElementById('intencion-hoy').value.trim(),
       notas: document.getElementById('notas-terapeuta').value.trim()
     });
   });
@@ -850,6 +898,7 @@ async function init() {
     const formula = getCurrentFormula();
     const nombre = document.getElementById('cliente-nombre').value.trim();
     const fecha = document.getElementById('fecha-sesion').value || todayIso();
+    const intencion = document.getElementById('intencion-hoy').value.trim();
     const notas = document.getElementById('notas-terapeuta').value.trim();
 
     if (formula.items.length === 0 && !state.includeRescue) {
@@ -874,6 +923,7 @@ async function init() {
       incluye_rescue: state.includeRescue,
       sintomas_ids: Array.from(state.selectedSintomas),
       emociones_texto: emocionesTexto,
+      intencion,
       notas,
       creado_en: new Date().toISOString()
     };

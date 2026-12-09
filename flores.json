@@ -5,43 +5,64 @@
       "id": "temor",
       "nombre": "Temor",
       "descripcion": "Miedos conocidos o difusos, sobresalto, preocupación intensa por seres queridos o temor a perder el control.",
-      "cualidad": "Calma, coraje y confianza interior"
+      "cualidad": "Calma, coraje y confianza interior",
+      "neurociencia": "El sistema nervioso simpático entra en estado de alerta (lucha o huida) para protegerte, acelerando la respiración y la vigilancia.",
+      "practica_titulo": "Suspiro fisiológico (60 s)",
+      "practica_pasos": "Inhala por la nariz, añade una segunda inhalación corta para llenar los pulmones y exhala muy lento por la boca. Repite 3 veces para bajar la señal de alarma."
     },
     {
       "id": "incertidumbre",
       "nombre": "Incertidumbre",
       "descripcion": "Dudas al decidir, falta de rumbo, desánimo ante obstáculos o cansancio mental antes de empezar.",
-      "cualidad": "Claridad, dirección y firmeza serena"
+      "cualidad": "Claridad, dirección y firmeza serena",
+      "neurociencia": "La duda sostenida sobrecarga la corteza prefrontal; nombrar con precisión lo que sientes (etiquetado emocional) reduce la reactividad de la amígdala.",
+      "practica_titulo": "Nombrar y enraizar (60 s)",
+      "practica_pasos": "Nombra en voz baja dos emociones que notas ahora y lleva la atención al peso firme de tus pies sobre el suelo durante 30 segundos."
     },
     {
       "id": "desinteres",
       "nombre": "Falta de interés por el presente",
       "descripcion": "Mente en el pasado, en el ensueño o atrapada en pensamientos repetitivos; agotamiento profundo o apatía.",
-      "cualidad": "Presencia, vitalidad y renovación"
+      "cualidad": "Presencia, vitalidad y renovación",
+      "neurociencia": "Cuando la red neuronal por defecto domina, la mente viaja al pasado o gira en bucle; activar los sentidos externos devuelve atención al presente.",
+      "practica_titulo": "Orientación sensorial 3-2-1 (60 s)",
+      "practica_pasos": "Observa con calma 3 detalles visuales a tu alrededor, escucha 2 sonidos reales y percibe 1 sensación física agradable en tu cuerpo."
     },
     {
       "id": "soledad",
       "nombre": "Soledad",
       "descripcion": "Aislamiento reservado, impaciencia ante el ritmo ajeno o necesidad intensa de compañía y escucha.",
-      "cualidad": "Conexión equilibrada, paciencia y empatía"
+      "cualidad": "Conexión equilibrada, paciencia y empatía",
+      "neurociencia": "El sistema nervioso humano busca seguridad en la corregulación; estimular el nervio vago ventral suaviza la tensión y abre espacio a vínculos serenos.",
+      "practica_titulo": "Exhalación con murmullo vagal (60 s)",
+      "practica_pasos": "Inhala suave por la nariz y exhala emitiendo un zumbido bajo ('mmm') sintiendo la vibración en garganta y pecho. Repite 3 veces."
     },
     {
       "id": "hipersensibilidad",
       "nombre": "Hipersensibilidad a influencias e ideas",
       "descripcion": "Ocultar el malestar tras una sonrisa, dificultad para poner límites, vulnerabilidad ante cambios o emociones intensas como celos e ira.",
-      "cualidad": "Autenticidad, límites sanos y apertura del corazón"
+      "cualidad": "Autenticidad, límites sanos y apertura del corazón",
+      "neurociencia": "La hipervigilancia hacia el entorno agota la regulación emocional; volver a la interocepción (sentir el propio cuerpo) restaura límites claros.",
+      "practica_titulo": "Frontera corporal y mirada abierta (60 s)",
+      "practica_pasos": "Apoya una mano sobre tu abdomen, suaviza la mirada hacia un punto lejano y respira profundo recordando qué sientes tú y qué pertenece afuera."
     },
     {
       "id": "desaliento",
       "nombre": "Desaliento o desesperación",
       "descripcion": "Baja confianza, culpa, sobrecarga, duelo, agotamiento extremo, resentimiento o incomodidad consigo mismo.",
-      "cualidad": "Alivio, autocompasión y esperanza"
+      "cualidad": "Alivio, autocompasión y esperanza",
+      "neurociencia": "El desaliento prolongado activa un modo de conservación de energía; el tacto cálido y la exhalación larga favorecen calma y liberación de oxitocina.",
+      "practica_titulo": "Calor de autocompasión (60 s)",
+      "practica_pasos": "Coloca una mano tibia sobre el pecho o el hombro, deja caer la tensión de los brazos y realiza 3 exhalaciones lentas sin exigirte nada más."
     },
     {
       "id": "preocupacion",
       "nombre": "Preocupación excesiva por los demás",
       "descripcion": "Necesidad de controlar, sobreproteger, convencer, criticar o exigirse rigidez extrema.",
-      "cualidad": "Amor libre, tolerancia y flexibilidad"
+      "cualidad": "Amor libre, tolerancia y flexibilidad",
+      "neurociencia": "El esfuerzo de control mantiene tono muscular elevado en mandíbula y hombros; soltar físicamente esa tensión envía una señal de seguridad al cerebro.",
+      "practica_titulo": "Soltar mandíbula y hombros (60 s)",
+      "practica_pasos": "Sube los hombros al inhalar 3 segundos y suéltalos de golpe al exhalar; separa ligeramente los dientes y relaja la lengua. Repite 3 veces."
     }
   ],
   "sintomas": [

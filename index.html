@@ -135,7 +135,7 @@
             <p class="hero-quote">“La salud depende de estar en armonía con nuestra alma.”</p>
             <div class="hero-actions">
               <button type="button" id="btn-hero-guia" class="btn btn-primary">Explorar cómo me siento</button>
-              <a href="#herbario-galeria" class="btn btn-line">Recorrer las 38 láminas</a>
+              <button type="button" id="btn-flor-del-dia" class="btn btn-line">Flor para contemplar hoy</button>
               <button type="button" id="btn-abrir-bienvenida" class="btn btn-ghost">¿Cómo usar este espacio?</button>
             </div>
           </div>
@@ -264,6 +264,16 @@
                   </select>
                   <button type="button" id="btn-agregar-manual" class="btn btn-line">Agregar</button>
                 </div>
+              </div>
+
+              <div class="field-group intention-box">
+                <label for="intencion-hoy" class="field-label">Intención para estos días (opcional)</label>
+                <input
+                  type="text"
+                  id="intencion-hoy"
+                  class="field-input field-underline"
+                  placeholder="¿Qué te gustaría cultivar o soltar esta semana?"
+                >
               </div>
 
               <div class="formula-actions">
@@ -419,6 +429,12 @@
             <dt>Esencias que la componen</dt>
             <dd id="modal-componentes"></dd>
           </div>
+          <div class="editorial-dl-row neuro-box">
+            <dt>Mirada desde la neurociencia</dt>
+            <dd id="modal-neurociencia" class="neuro-desc"></dd>
+            <p class="neuro-practice-title" id="modal-practica-titulo"></p>
+            <p class="neuro-practice-steps" id="modal-practica-pasos"></p>
+          </div>
         </dl>
       </div>
 
@@ -446,22 +462,29 @@
         <li>
           <span class="welcome-num" aria-hidden="true">01</span>
           <div>
-            <strong>Contempla el Herbario</strong>
-            <p>Recorre las 38 láminas botánicas en español, abre cualquiera para leer su cualidad sanadora, su afirmación y una pregunta suave de reflexión.</p>
+            <strong>Contempla el Herbario o la Flor del día</strong>
+            <p>Recorre las 38 láminas botánicas en español —o abre la <em>Flor para contemplar hoy</em>— para leer su cualidad sanadora, su afirmación y una pregunta suave de reflexión.</p>
           </div>
         </li>
         <li>
           <span class="welcome-num" aria-hidden="true">02</span>
           <div>
-            <strong>Escucha tus emociones y arma tu fórmula</strong>
-            <p>En <em>Guía y Fórmula</em> puedes marcar cómo te sientes hoy —o tomar una breve pausa de respiración— para recibir una sugerencia transparente de hasta 7 esencias, siempre editable a tu criterio.</p>
+            <strong>Puente con la neurociencia y tu sistema nervioso</strong>
+            <p>Poner nombre preciso a lo que sientes ayuda a calmar la amígdala (etiquetado emocional). Cada estado incluye además una micro-práctica somática de 60 segundos con base en regulación del sistema nervioso (como el suspiro fisiológico o la orientación sensorial).</p>
           </div>
         </li>
         <li>
           <span class="welcome-num" aria-hidden="true">03</span>
           <div>
+            <strong>Arma tu fórmula y tu intención</strong>
+            <p>En <em>Guía y Fórmula</em> puedes seleccionar tus emociones, escribir una intención personal y obtener una combinación transparente de hasta 7 esencias, lista para guardar o imprimir en PDF.</p>
+          </div>
+        </li>
+        <li>
+          <span class="welcome-num" aria-hidden="true">04</span>
+          <div>
             <strong>Adapta el espacio a tu comodidad</strong>
-            <p>En el botón <em>Confort</em> puedes cambiar la atmósfera (Washi, Noche o Alto Contraste), agrandar la letra, activar Lectura Fácil, escuchar las fichas en voz alta o imprimir tu hoja floral en PDF.</p>
+            <p>En <em>Confort</em> puedes cambiar la atmósfera (Washi, Noche o Alto Contraste), agrandar la letra, activar Lectura Fácil o escuchar cada lámina en voz alta. Todo vive 100% en tu dispositivo.</p>
           </div>
         </li>
       </ol>

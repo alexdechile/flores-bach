@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flores-bach-v6';
+const CACHE_NAME = 'flores-bach-v7';
 
 const ASSETS = [
   './',

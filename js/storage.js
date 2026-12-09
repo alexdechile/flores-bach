@@ -37,6 +37,7 @@ export function normalizeCaso(raw, catalog) {
   const id = String(raw.id || `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
   const nombre = String(raw.nombre || 'Sesión sin nombre').trim();
   const fecha = String(raw.fecha || raw.fecha_creacion || new Date().toISOString().slice(0, 10));
+  const intencion = String(raw.intencion || '').trim();
   const notas = String(raw.notas || '').trim();
   const creado_en = String(raw.creado_en || raw.fecha_sesion || new Date().toISOString());
 
@@ -83,6 +84,7 @@ export function normalizeCaso(raw, catalog) {
     incluye_rescue: incluyeRescue,
     sintomas_ids: sintomasIds,
     emociones_texto: emocionesTexto,
+    intencion,
     notas,
     creado_en
   };

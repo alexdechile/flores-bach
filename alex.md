@@ -1,6 +1,9 @@
 # Bitácora del Proyecto — Flores de Bach
 
 ## Último Realizado
+- **Puente con neurociencia, Flor del día e intención personal (09/12/2026):**
+  - Se enriquecieron los 7 estados emocionales en [flores.json](file:///home/alexdechile/proyectos/flores-bach/flores.json) (y el estado de emergencia) con explicaciones claras desde la neurociencia del sistema nervioso y **micro-prácticas somáticas de 60 segundos** (suspiro fisiológico, etiquetado emocional, orientación sensorial 3-2-1, murmullo vagal, frontera corporal, calor de autocompasión y liberación de mandíbula/hombros), visibles en el Pliego Editorial y en la Guía Emocional.
+  - Se agregó el ritual **"Flor para contemplar hoy"** en la portada editorial, el campo **"Intención para estos días"** en la fórmula (persistido en sesiones e impreso en PDF) y se actualizó la **Carta Editorial de Bienvenida** integrando todos estos enfoques.
 - **Rediseño editorial "Santuario Wabi-Sabi" con acuarelas botánicas (08/12/2026):**
   - Se reemplazó el diseño de tarjetas genéricas y modales popup por una estética de revista botánica en papel washi (`#F6F2EA`), portada asimétrica a sangre, láminas numeradas (`01`–`38`), **pliego editorial lateral (drawer)** y scrollbars sutiles adaptados a los 3 temas (*Washi*, *Noche Sumi*, *Alto Contraste AAA*).
   - Nombres en español como título principal en toda la app y catálogo ordenado alfabéticamente en español.

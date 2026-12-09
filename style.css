@@ -803,6 +803,42 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .editorial-dl-row dd { margin: 0; color: var(--ink-primary); }
 
+/* Bloque contemplativo de neurociencia y práctica somática */
+.neuro-box {
+  background: var(--bg-soft-accent);
+  border: 1px solid var(--line-hair);
+  padding: 16px 18px;
+  margin-top: 6px;
+}
+.neuro-desc {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin-bottom: 10px !important;
+}
+.neuro-practice-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.neuro-practice-steps {
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+
+.grupo-neuro-note {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--bg-page);
+  border-left: 2px solid var(--accent);
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+.grupo-neuro-note strong { color: var(--accent); }
+
+.intention-box { margin-bottom: 16px; }
+
 .drawer-footer {
   display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px;
   padding: 16px clamp(22px, 4vw, 36px);
@@ -1083,5 +1119,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .print-item { border-bottom: 1px solid #D5D5D5; padding: 8px 0; page-break-inside: avoid; }
   .print-item strong { font-size: 11.5pt; color: #1E3E31; }
   .print-affirm { font-style: italic; margin-top: 4px; color: #222222; }
+  .print-intention {
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-size: 11.5pt;
+    border-left: 2px solid #1E3E31;
+    padding: 6px 0 6px 12px;
+    margin: 0 0 16px;
+    color: #1E3E31;
+  }
   .print-box { border-top: 1px solid #CCCCCC; padding-top: 12px; margin-top: 14px; font-size: 9.5pt; color: #333333; }
 }
