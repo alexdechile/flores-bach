@@ -51,18 +51,20 @@ function el(tag, className, text) {
 }
 
 const AVAILABLE_PLATES = new Set([
-  'agr', 'chi', 'elm', 'hon', 'hor', 'imp', 'pin', 'red', 'vin', 'wal', 'wat', 'whi'
+  'agr', 'asp', 'bee', 'cen', 'cer', 'chb', 'chi', 'cle', 'cra', 'elm',
+  'gen', 'gor', 'hon', 'hor', 'imp', 'pin', 'red', 'rescue', 'roc', 'sta',
+  'vin', 'wal', 'wat', 'whi', 'wir'
 ]);
 
 const GROUP_FALLBACK_PLATES = {
-  temor: ['red', 'imp'],
-  incertidumbre: ['hor', 'agr'],
-  desinteres: ['hon', 'whi'],
+  temor: ['red', 'roc', 'asp'],
+  incertidumbre: ['hor', 'cer', 'gen', 'gor'],
+  desinteres: ['hon', 'whi', 'cle', 'wir'],
   soledad: ['wat', 'imp'],
-  hipersensibilidad: ['agr', 'wal'],
-  desaliento: ['elm', 'pin'],
-  preocupacion: ['chi', 'vin'],
-  emergencia: ['hero']
+  hipersensibilidad: ['agr', 'wal', 'cen'],
+  desaliento: ['elm', 'pin', 'sta', 'cra'],
+  preocupacion: ['chi', 'vin', 'bee'],
+  emergencia: ['rescue']
 };
 
 function getFlowerImageUrl(esencia) {

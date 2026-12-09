@@ -1,6 +1,9 @@
 # Bitácora del Proyecto — Flores de Bach
 
 ## Último Realizado
+- **Lote nocturno 1 de acuarelas botánicas Wabi-Sabi (09/12/2026):**
+  - Se generaron y optimizaron a WebP 13 nuevas láminas individuales (`asp`, `bee`, `cen`, `cer`, `chb`, `cle`, `cra`, `gen`, `gor`, `rescue`, `roc`, `sta`, `wir`), alcanzando **25 de las 39 láminas individuales** (+ portada `hero.webp`).
+  - Quedan 14 láminas pendientes (`che`, `hea`, `hol`, `lar`, `mim`, `mus`, `oak`, `olv`, `row`, `scl`, `swe`, `ver`, `wio`, `wil`), programadas para la siguiente ventana de cuota (~06:16 AM).
 - **Puente con neurociencia, Flor del día e intención personal (09/12/2026):**
   - Se enriquecieron los 7 estados emocionales en [flores.json](file:///home/alexdechile/proyectos/flores-bach/flores.json) (y el estado de emergencia) con explicaciones claras desde la neurociencia del sistema nervioso y **micro-prácticas somáticas de 60 segundos** (suspiro fisiológico, etiquetado emocional, orientación sensorial 3-2-1, murmullo vagal, frontera corporal, calor de autocompasión y liberación de mandíbula/hombros), visibles en el Pliego Editorial y en la Guía Emocional.
   - Se agregó el ritual **"Flor para contemplar hoy"** en la portada editorial, el campo **"Intención para estos días"** en la fórmula (persistido en sesiones e impreso en PDF) y se actualizó la **Carta Editorial de Bienvenida** integrando todos estos enfoques.
