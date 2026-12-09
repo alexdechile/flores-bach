@@ -1,6 +1,9 @@
 # Bitácora del Proyecto — Flores de Bach
 
 ## Último Realizado
+- **Herbario Wabi-Sabi 100% completo — 40 acuarelas botánicas únicas (09/12/2026):**
+  - Se generó y optimizó a WebP la última lámina pendiente (`scl` — Escleranto), completando el **100% del herbario**: portada `hero.webp` + las **38 Flores de Bach individuales** + **Remedio de Rescate** (40 archivos `.webp` locales, ~1.3 MB en total).
+  - Se simplificó `getFlowerImageUrl` en [js/app.js](file:///home/alexdechile/proyectos/flores-bach/js/app.js) para cargar directamente cada lámina única sin respaldos, se actualizó `sw.js` (`flores-bach-v10`), se sincronizó GitHub y se desplegó en **`https://flores-bach-44f.pages.dev`**.
 - **Lote matutino de acuarelas botánicas Wabi-Sabi (09/12/2026):**
   - Se generaron y optimizaron a WebP 13 nuevas láminas individuales (`che`, `hea`, `hol`, `lar`, `mim`, `mus`, `oak`, `olv`, `row`, `swe`, `ver`, `wil`, `wio`), alcanzando **38 de 39 láminas individuales** (+ portada `hero.webp`).
   - Solo resta 1 lámina (`scl` — Escleranto), programada automáticamente para ~11:16 AM.

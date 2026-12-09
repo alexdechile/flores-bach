@@ -50,33 +50,9 @@ function el(tag, className, text) {
   return node;
 }
 
-const AVAILABLE_PLATES = new Set([
-  'agr', 'asp', 'bee', 'cen', 'cer', 'chb', 'che', 'chi', 'cle', 'cra',
-  'elm', 'gen', 'gor', 'hea', 'hol', 'hon', 'hor', 'imp', 'lar', 'mim',
-  'mus', 'oak', 'olv', 'pin', 'red', 'rescue', 'roc', 'row', 'sta', 'swe',
-  'ver', 'vin', 'wal', 'wat', 'whi', 'wil', 'wio', 'wir'
-]);
-
-const GROUP_FALLBACK_PLATES = {
-  temor: ['red', 'roc', 'asp'],
-  incertidumbre: ['hor', 'cer', 'gen', 'gor'],
-  desinteres: ['hon', 'whi', 'cle', 'wir'],
-  soledad: ['wat', 'imp'],
-  hipersensibilidad: ['agr', 'wal', 'cen'],
-  desaliento: ['elm', 'pin', 'sta', 'cra'],
-  preocupacion: ['chi', 'vin', 'bee'],
-  emergencia: ['rescue']
-};
-
 function getFlowerImageUrl(esencia) {
   const id = typeof esencia === 'string' ? esencia : esencia.id;
-  if (AVAILABLE_PLATES.has(id)) {
-    return `./assets/flowers/${id}.webp`;
-  }
-  const obj = typeof esencia === 'string' ? state.catalog?.esenciaById.get(id) : esencia;
-  const pool = GROUP_FALLBACK_PLATES[obj?.grupo_id] || ['hero'];
-  const idx = (obj?.numero || 0) % pool.length;
-  return `./assets/flowers/${pool[idx]}.webp`;
+  return `./assets/flowers/${id}.webp`;
 }
 
 const EMERGENCY_NEURO = {
